@@ -43,6 +43,18 @@ export class ListCollectionsTool extends BaseTool<ListCollectionsParams> {
     try {
       const { database, nameOnly = false, includeStats = false, filter = {} } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Found 3 collections in mock mode:`,
+          [
+            { name: 'users', type: 'collection' },
+            { name: 'products', type: 'collection' },
+            { name: 'orders', type: 'collection' }
+          ]
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -109,4 +121,4 @@ export class ListCollectionsTool extends BaseTool<ListCollectionsParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}

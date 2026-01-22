@@ -35,6 +35,21 @@ export class InsertOneTool extends BaseTool<InsertOneParams> {
         comment,
       } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Successfully inserted document in mock mode`,
+          {
+            insertedId: "mock_inserted_id",
+            metadata: {
+              collection,
+              duration: 0,
+              document,
+            },
+          }
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -67,4 +82,4 @@ export class InsertOneTool extends BaseTool<InsertOneParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}

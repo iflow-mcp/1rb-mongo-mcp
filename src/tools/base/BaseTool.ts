@@ -20,6 +20,7 @@ export interface ToolMetadata {
 
 export abstract class BaseTool<T = unknown> {
   protected db: Db | null = null;
+  protected mockMode: boolean = false;
   
   constructor(protected metadata: ToolMetadata) {}
 
@@ -47,6 +48,7 @@ export abstract class BaseTool<T = unknown> {
 
   setDatabase(db: Db | null): void {
     this.db = db;
+    this.mockMode = db === null;
   }
 
   protected validateInput(input: unknown): T {
@@ -76,6 +78,11 @@ export abstract class BaseTool<T = unknown> {
   }
 
   protected async validateCollection(collectionName: string): Promise<void> {
+    if (this.mockMode) {
+      // Skip validation in mock mode
+      return;
+    }
+
     if (!this.db) {
       throw new Error('Database not connected');
     }
@@ -87,6 +94,11 @@ export abstract class BaseTool<T = unknown> {
   }
 
   protected async validateDocument(collectionName: string, filter: object): Promise<void> {
+    if (this.mockMode) {
+      // Skip validation in mock mode
+      return;
+    }
+
     if (!this.db) {
       throw new Error('Database not connected');
     }
@@ -98,4 +110,4 @@ export abstract class BaseTool<T = unknown> {
   }
 
   abstract execute(params: T): Promise<ToolResponse>;
-} 
+}

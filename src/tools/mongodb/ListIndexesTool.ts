@@ -35,6 +35,21 @@ export class ListIndexesTool extends BaseTool<ListIndexesParams> {
         comment,
       } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Found 1 indexes in mock mode:`,
+          [
+            {
+              name: '_id_',
+              key: { _id: 1 },
+              unique: false,
+              sparse: false
+            }
+          ]
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -105,4 +120,4 @@ export class ListIndexesTool extends BaseTool<ListIndexesParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}

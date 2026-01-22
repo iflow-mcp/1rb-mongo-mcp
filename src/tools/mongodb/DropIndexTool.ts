@@ -35,6 +35,20 @@ export class DropIndexTool extends BaseTool<DropIndexParams> {
         comment,
       } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Successfully dropped index '${indexName}' in mock mode`,
+          {
+            metadata: {
+              collection,
+              duration: 0,
+              indexName,
+            },
+          }
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -78,4 +92,4 @@ export class DropIndexTool extends BaseTool<DropIndexParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}

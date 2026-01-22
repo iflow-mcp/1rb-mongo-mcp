@@ -39,6 +39,25 @@ export class UpdateOneTool extends BaseTool<UpdateOneParams> {
         comment,
       } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Successfully updated document in mock mode`,
+          {
+            matchedCount: 1,
+            modifiedCount: 1,
+            upsertedId: null,
+            metadata: {
+              collection,
+              duration: 0,
+              filter,
+              update,
+              upsert,
+            },
+          }
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -77,4 +96,4 @@ export class UpdateOneTool extends BaseTool<UpdateOneParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}

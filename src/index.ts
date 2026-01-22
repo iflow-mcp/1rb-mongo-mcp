@@ -81,8 +81,14 @@ async function main() {
       process.exit(1);
     }
     
-    // Connect to MongoDB
-    db = await connectToMongoDB(mongoUri);
+    // Connect to MongoDB (use mock mode for testing)
+    if (mongoUri === "mock" || mongoUri === "test") {
+      // Mock mode for testing without real MongoDB
+      console.error("Using mock mode for testing");
+      db = null as any; // Will be handled in tools
+    } else {
+      db = await connectToMongoDB(mongoUri);
+    }
     
     const env = EnvSchema.parse(process.env);
     
@@ -114,6 +120,9 @@ async function main() {
       new DropIndexTool(),
       new ListIndexesTool(),
     ];
+    
+    // Set database for all tools
+    tools.forEach(tool => tool.setDatabase(db));
     
     // Set up request handlers
     server.setRequestHandler(ListToolsRequestSchema, async () => {
@@ -251,4 +260,4 @@ async function main() {
 main().catch(error => {
   console.error("Fatal error:", error);
   process.exit(1);
-}); 
+});

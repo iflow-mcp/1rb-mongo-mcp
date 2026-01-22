@@ -33,6 +33,22 @@ export class CreateIndexTool extends BaseTool<CreateIndexParams> {
         options = {},
       } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Successfully created index 'mock_index' in mock mode`,
+          {
+            indexName: "mock_index",
+            metadata: {
+              collection,
+              duration: 0,
+              index,
+              options,
+            },
+          }
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -64,4 +80,4 @@ export class CreateIndexTool extends BaseTool<CreateIndexParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}

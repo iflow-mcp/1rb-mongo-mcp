@@ -35,6 +35,21 @@ export class DeleteOneTool extends BaseTool<DeleteOneParams> {
         hint,
       } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Successfully deleted document in mock mode`,
+          {
+            deletedCount: 1,
+            metadata: {
+              collection,
+              duration: 0,
+              filter,
+            },
+          }
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -68,4 +83,4 @@ export class DeleteOneTool extends BaseTool<DeleteOneParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}

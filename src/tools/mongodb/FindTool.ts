@@ -41,6 +41,26 @@ export class FindTool extends BaseTool<FindParams> {
         maxArrayLength = 10,
       } = this.validateInput(params);
 
+      if (this.mockMode) {
+        // Mock response for testing
+        return this.createSuccessResponse(
+          `Found 1 document(s) in mock mode:`,
+          {
+            documents: [
+              { _id: "mock_id_1", name: "Mock Document", collection }
+            ],
+            metadata: {
+              count: 1,
+              duration: 0,
+              collection,
+              filter,
+              projection,
+              options,
+            },
+          }
+        );
+      }
+
       if (!this.db) {
         throw new Error('Database not connected');
       }
@@ -84,4 +104,4 @@ export class FindTool extends BaseTool<FindParams> {
       return this.createErrorResponse(formatError(error));
     }
   }
-} 
+}
